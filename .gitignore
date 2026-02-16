@@ -1,0 +1,45 @@
+# Visual Studio, build and user files
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider
+.idea/
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# NuGet
+*.nupkg
+.packages
+
+# logs
+*.log
+
+# OneDrive locks/cache
+*.lnk
+
+# JetBrains Rider and ReSharper
+_ReSharper*/
+*.DotSettings.user
+
+# Rider caches
+.idea/
+
+# Ignore build artifacts
+publish/
+
+# Ignore index files from Visual Studio
+.vs/**/FileContentIndex/
+
+# Ignore user-specific files
+*.user
+*.userprefs

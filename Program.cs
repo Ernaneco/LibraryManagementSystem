@@ -22,6 +22,12 @@ while (isRunning)
             SearchByTitle();
             break;
         case "4":
+            CheckOut();
+            break;
+        case "5":
+            ReturnBook();
+            break;
+        case "6":
             isRunning = false;
             break;
         default:
@@ -35,7 +41,9 @@ void DisplayMenu()
     Console.WriteLine("1. Add a new book");
     Console.WriteLine("2. View all books");
     Console.WriteLine("3. Search for a book by title");
-    Console.WriteLine("4. Exit");
+    Console.WriteLine("4. Check Out Book");
+    Console.WriteLine("5. Return Book");
+    Console.WriteLine("6. Exit");
     Console.Write("Enter your choice: ");
 }
 
@@ -49,6 +57,16 @@ void AddBook()
 
     Console.Write("Enter ISBN: ");
     string isbn = Console.ReadLine();
+
+    // Prevent duplicate ISBNs
+    foreach (Book book in library)
+    {
+        if (book.ISBN == isbn)
+        {
+            Console.WriteLine("A book with that ISBN already exists. Book not added.");
+            return;
+        }
+    }
 
     if (string.IsNullOrWhiteSpace(title) || string.IsNullOrWhiteSpace(author) || string.IsNullOrWhiteSpace(isbn))
     {
@@ -108,6 +126,70 @@ void SearchByTitle()
         foreach (Book book in foundBooks)
         {
             book.Display();
+        }
+    }
+}
+
+void CheckOut()
+{
+    Console.Write("Enter the ISBN of the book to check out: ");
+    string isbn = Console.ReadLine();
+    
+    if (string.IsNullOrWhiteSpace(isbn))
+    {
+        Console.WriteLine("ISBN cannot be empty.");
+        return;
+    }
+    
+    foreach (Book book in library)
+    {
+        if (book.ISBN == isbn && book.IsCheckedOut == false)
+        {
+            Console.WriteLine($"Book {book.Title} found and available. Checking out...");
+            book.IsCheckedOut = true;
+            return;
+        }
+        else if (book.ISBN == isbn && book.IsCheckedOut == true)
+        {
+            Console.WriteLine($"Book {book.Title} found but already checked out.");
+            return;
+        }
+        else
+        {
+            Console.WriteLine("No book found with that ISBN.");
+            return;
+        }
+    }
+}
+
+void ReturnBook()
+{
+    Console.Write("Enter the ISBN of the book to return: ");
+    string isbn = Console.ReadLine();
+    
+    if (string.IsNullOrWhiteSpace(isbn))
+    {
+        Console.WriteLine("ISBN cannot be empty.");
+        return;
+    }
+    
+    foreach (Book book in library)
+    {
+        if (book.ISBN == isbn && book.IsCheckedOut == true)
+        {
+            Console.WriteLine($"Book {book.Title} found and currently checked out. Returning...");
+            book.IsCheckedOut = false;
+            return;
+        }
+        else if (book.ISBN == isbn && book.IsCheckedOut == false)
+        {
+            Console.WriteLine($"Book {book.Title} found but it was not checked out.");
+            return;
+        }
+        else
+        {
+            Console.WriteLine("No book found with that ISBN.");
+            return;
         }
     }
 }
